@@ -1,0 +1,299 @@
+{
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2021-07-03T22:02:24.872392+00:00",
+  "custom_fields": {},
+  "deletion_status": {
+    "is_deleted": false,
+    "status": "P"
+  },
+  "files": {
+    "count": 6,
+    "enabled": true,
+    "entries": {
+      "CLEAN_House1.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:f5336d80c700f866af0d997ea8d39146",
+        "ext": "csv",
+        "id": "48e21798-2889-4615-a973-15600fe56db3",
+        "key": "CLEAN_House1.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/5063428/files/CLEAN_House1.csv/content",
+          "self": "https://zenodo.org/api/records/5063428/files/CLEAN_House1.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 400840083,
+        "storage_class": "L"
+      },
+      "CLEAN_House11.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:5b41bae97ab28871fcfe5167b41c0347",
+        "ext": "csv",
+        "id": "27113878-0bf2-4074-bb2a-70c2da80b43d",
+        "key": "CLEAN_House11.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/5063428/files/CLEAN_House11.csv/content",
+          "self": "https://zenodo.org/api/records/5063428/files/CLEAN_House11.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 255832544,
+        "storage_class": "L"
+      },
+      "CLEAN_House2.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:13957fd139bf8f6ba8bceea36e85bb3d",
+        "ext": "csv",
+        "id": "d810f183-40cb-459d-81a5-5c8d4a7af497",
+        "key": "CLEAN_House2.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/5063428/files/CLEAN_House2.csv/content",
+          "self": "https://zenodo.org/api/records/5063428/files/CLEAN_House2.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 325391201,
+        "storage_class": "L"
+      },
+      "CLEAN_House3.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:ab6e34ea386eb4563bfcb9762619dc8f",
+        "ext": "csv",
+        "id": "8c4aaf7c-14ac-4cfc-a66e-093ab0e8ce83",
+        "key": "CLEAN_House3.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/5063428/files/CLEAN_House3.csv/content",
+          "self": "https://zenodo.org/api/records/5063428/files/CLEAN_House3.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 407273065,
+        "storage_class": "L"
+      },
+      "CLEAN_House4.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:efbfab2b04a61fbf7595422f15cacfb1",
+        "ext": "csv",
+        "id": "71e8025f-5186-4ed2-a8d5-c62bba3ef2fb",
+        "key": "CLEAN_House4.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/5063428/files/CLEAN_House4.csv/content",
+          "self": "https://zenodo.org/api/records/5063428/files/CLEAN_House4.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 395763806,
+        "storage_class": "L"
+      },
+      "CLEAN_House5.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:03938c844fdb09d787eb637bcf65f956",
+        "ext": "csv",
+        "id": "c40ebb89-90ce-4789-b19c-5860344ceb35",
+        "key": "CLEAN_House5.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/5063428/files/CLEAN_House5.csv/content",
+          "self": "https://zenodo.org/api/records/5063428/files/CLEAN_House5.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 435272416,
+        "storage_class": "L"
+      }
+    },
+    "order": [],
+    "total_bytes": 2220373115
+  },
+  "id": "5063428",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access": "https://zenodo.org/api/records/5063428/access",
+    "access_grants": "https://zenodo.org/api/records/5063428/access/grants",
+    "access_links": "https://zenodo.org/api/records/5063428/access/links",
+    "access_request": "https://zenodo.org/api/records/5063428/access/request",
+    "access_users": "https://zenodo.org/api/records/5063428/access/users",
+    "archive": "https://zenodo.org/api/records/5063428/files-archive",
+    "archive_media": "https://zenodo.org/api/records/5063428/media-files-archive",
+    "communities": "https://zenodo.org/api/records/5063428/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/5063428/communities-suggestions",
+    "doi": "https://doi.org/10.5281/zenodo.5063428",
+    "draft": "https://zenodo.org/api/records/5063428/draft",
+    "file_modification": "https://zenodo.org/api/records/5063428/file-modification",
+    "files": "https://zenodo.org/api/records/5063428/files",
+    "latest": "https://zenodo.org/api/records/5063428/versions/latest",
+    "latest_html": "https://zenodo.org/records/5063428/latest",
+    "media_files": "https://zenodo.org/api/records/5063428/media-files",
+    "parent": "https://zenodo.org/api/records/5063427",
+    "parent_doi": "https://doi.org/10.5281/zenodo.5063427",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.5063427",
+    "parent_html": "https://zenodo.org/records/5063427",
+    "preview_html": "https://zenodo.org/records/5063428?preview=1",
+    "quota_increase": "https://zenodo.org/api/records/5063428/quota-increase",
+    "request_deletion": "https://zenodo.org/api/records/5063428/request-deletion",
+    "requests": "https://zenodo.org/api/records/5063428/requests",
+    "reserve_doi": "https://zenodo.org/api/records/5063428/draft/pids/doi",
+    "self": "https://zenodo.org/api/records/5063428",
+    "self_doi": "https://doi.org/10.5281/zenodo.5063428",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.5063428",
+    "self_html": "https://zenodo.org/records/5063428",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:5063428/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:5063428/sequence/default",
+    "versions": "https://zenodo.org/api/records/5063428/versions"
+  },
+  "media_files": {
+    "count": 0,
+    "enabled": false,
+    "entries": {},
+    "order": [],
+    "total_bytes": 0
+  },
+  "metadata": {
+    "creators": [
+      {
+        "affiliations": [
+          {
+            "name": "University of Strathclyde"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Murray",
+          "given_name": "David",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-5040-9862",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Murray, David",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "University of Strathclyde"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Stankovic",
+          "given_name": "Lina",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-8112-1976",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Stankovic,Lina",
+          "type": "personal"
+        }
+      }
+    ],
+    "description": "<p>The REFIT Electrical Load Measurements dataset includes cleaned electrical consumption data in Watts for 20 households at aggregate and appliance level, timestamped and sampled at 8 second intervals. This dataset is intended to be used for research into energy conservation and advanced energy services, ranging from non-intrusive appliance load monitoring, demand response measures, tailored energy and retrofit advice, appliance usage analysis, consumption and time-use statistics and smart home/building automation.</p>",
+    "languages": [
+      {
+        "id": "eng",
+        "title": {
+          "en": "English"
+        }
+      }
+    ],
+    "publication_date": "2016-06-16",
+    "publisher": "Zenodo",
+    "resource_type": {
+      "id": "dataset",
+      "title": {
+        "de": "Datensatz",
+        "en": "Dataset"
+      }
+    },
+    "rights": [
+      {
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "id": "cc-by-4.0",
+        "props": {
+          "scheme": "spdx",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+        },
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        }
+      }
+    ],
+    "title": "REFIT: Electrical Load Measurements (Cleaned)"
+  },
+  "parent": {
+    "access": {
+      "owned_by": {
+        "user": "239911"
+      }
+    },
+    "communities": {},
+    "id": "5063427",
+    "pids": {
+      "doi": {
+        "client": "datacite",
+        "identifier": "10.5281/zenodo.5063427",
+        "provider": "datacite"
+      }
+    }
+  },
+  "pids": {
+    "doi": {
+      "client": "datacite",
+      "identifier": "10.5281/zenodo.5063428",
+      "provider": "datacite"
+    },
+    "oai": {
+      "identifier": "oai:zenodo.org:5063428",
+      "provider": "oai"
+    }
+  },
+  "revision_id": 2,
+  "stats": {
+    "all_versions": {
+      "data_volume": 3318455427649.0,
+      "downloads": 8813,
+      "unique_downloads": 5882,
+      "unique_views": 3567,
+      "views": 4105
+    },
+    "this_version": {
+      "data_volume": 3275255164467.0,
+      "downloads": 8700,
+      "unique_downloads": 5850,
+      "unique_views": 3541,
+      "views": 4071
+    }
+  },
+  "status": "published",
+  "swh": {},
+  "updated": "2021-07-04T13:48:16.304723+00:00",
+  "versions": {
+    "index": 1,
+    "is_latest": true
+  }
+}

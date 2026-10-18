@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Environnements
+venv/
+.venv/
+.env/
+.envrc
+
+# Données (adaptez selon vos besoins)
+data/
+*.csv
+*.xlsx
+
+# Fichiers lourds
+*.pdf
+*.zip
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Dossier références
+references/
+reports/
+references/papers/
+references/notes/
+
+data/raw/
+data/processed/
