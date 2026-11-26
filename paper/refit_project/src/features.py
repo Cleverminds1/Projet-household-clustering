@@ -37,6 +37,22 @@ incohérences mineures ont été repérées et corrigées ICI de façon unique :
    consommation nocturne sur 8h consécutives).
 
 FEATURES_FINAL est le contrat que tous les notebooks respectent.
+
+MODES DE FONCTIONNEMENT (ajout de la révision RCSI) :
+------------------------------------------------------
+Le module contient une étape OPTIONNELLE d'exclusion des « journées plates » :
+toute journée qui contient plus de MAX_FLAT_RUN_MINUTES (60) minutes
+consécutives de valeurs strictement identiques (capteur figé / valeurs
+reportées) est écartée AVANT le filtre de complétude.
+
+  * EXCLUDE_FLAT_DAYS_DEFAULT = False  -> pipeline du manuscrit SOUMIS
+        (aucune exclusion ; 8 530 journées exploitables sur REFIT).
+  * EXCLUDE_FLAT_DAYS_DEFAULT = True   -> pipeline CORRIGÉ (révision) :
+        une étape de prétraitement de plus, à déclarer comme adaptation.
+
+Tout appel peut aussi forcer le mode : build_daily_features_for_house(...,
+exclude_flat_days=True/False, max_flat_run=...). C'est ce que font les
+notebooks de comparaison (07), indépendamment de la valeur par défaut.
 """
 
 from __future__ import annotations
@@ -65,6 +81,11 @@ DAY_HOUR_START, DAY_HOUR_END = 6, 22  # Heures de jour [6h, 22h[ (Tab. 15 du TFC
 DAY_NIGHT_RATIO_CAP = 999.0          # Cas limite documenté (Tab. 16 du TFC) : nuit=0 -> ratio plafonné
 PEAK_HEIGHT_MODE = "mean"           # find_peaks(height=hourly.mean(), distance=2), comme dans le TFC
 PEAK_DISTANCE_HOURS = 2
+
+# >>> LE SEUL INTERRUPTEUR À CONNAÎTRE <<<
+# False : reproduit les résultats du manuscrit soumis (sans exclusion de journées plates).
+# True  : pipeline corrigé (exclusion des journées avec > MAX_FLAT_RUN_MINUTES minutes identiques).
+EXCLUDE_FLAT_DAYS_DEFAULT = False
 
 
 def compute_daily_features(power_kw: pd.Series, day_date) -> dict | None:
@@ -150,8 +171,40 @@ def compute_daily_features(power_kw: pd.Series, day_date) -> dict | None:
     }
 
 
+MAX_FLAT_RUN_MINUTES = 60  # seuil : > 1h de valeurs strictement identiques = suspect
+
+
+def longest_constant_run(values: np.ndarray) -> int:
+    """Longueur de la plus longue séquence de valeurs consécutives identiques."""
+    if len(values) == 0:
+        return 0
+    run = max_run = 1
+    for i in range(1, len(values)):
+        if values[i] == values[i - 1]:
+            run += 1
+            max_run = max(max_run, run)
+        else:
+            run = 1
+    return max_run
+
+
+def is_flat_day(power_kw_day: pd.Series, max_run: int = MAX_FLAT_RUN_MINUTES) -> bool:
+    """True si la journée contient un segment de capteur figé plus long que max_run minutes."""
+    return longest_constant_run(power_kw_day.values) > max_run
+
+
+def count_flat_days(power_kw_minute: pd.Series, max_run: int = MAX_FLAT_RUN_MINUTES) -> int:
+    """Nombre de journées calendaires contenant une séquence figée > max_run minutes
+    (utile pour diagnostiquer un foyer, ex. le foyer UCI, sans rien exclure)."""
+    grouped = power_kw_minute.groupby(power_kw_minute.index.normalize())
+    return int(sum(is_flat_day(day, max_run) for _, day in grouped))
+
+
 def build_daily_features_for_house(
-    power_kw_minute: pd.Series, house_id: str
+    power_kw_minute: pd.Series,
+    house_id: str,
+    exclude_flat_days: bool | None = None,
+    max_flat_run: int = MAX_FLAT_RUN_MINUTES,
 ) -> pd.DataFrame:
     """
     Applique compute_daily_features() à chaque journée calendaire d'un
@@ -164,6 +217,13 @@ def build_daily_features_for_house(
         1 minute, indexée par DatetimeIndex, sur toute la période suivie.
     house_id : str
         Identifiant du foyer (ex. "REFIT_1", "REFIT_21", "UCI_FR").
+    exclude_flat_days : bool | None
+        True  : écarte les journées contenant plus de `max_flat_run` minutes
+                consécutives de valeurs identiques (pipeline corrigé).
+        False : aucune exclusion (pipeline du manuscrit soumis).
+        None  : utilise EXCLUDE_FLAT_DAYS_DEFAULT (défini en haut du module).
+    max_flat_run : int
+        Seuil en minutes de l'exclusion (60 par défaut).
 
     Retourne
     --------
@@ -182,15 +242,26 @@ def build_daily_features_for_house(
     est strictement équivalent (mêmes résultats, vérifié) et prend
     ~0.5 seconde sur le même foyer (accélération x125).
     """
-    rows = []
+    if exclude_flat_days is None:
+        exclude_flat_days = EXCLUDE_FLAT_DAYS_DEFAULT
+
+    rows, flagged = [], 0
     grouped = power_kw_minute.groupby(power_kw_minute.index.normalize())
 
     for day_ts, day_data in grouped:
+        if exclude_flat_days and is_flat_day(day_data, max_flat_run):
+            flagged += 1
+            continue
+
         feat = compute_daily_features(day_data, day_ts)
         if feat is not None:
             feat["house_id"] = house_id
             rows.append(feat)
 
+    if exclude_flat_days:
+        print(f"  {house_id} : {flagged} journée(s) plate(s) exclue(s) (seuil > {max_flat_run} min)")
+    else:
+        print(f"  {house_id} : exclusion des journées plates DÉSACTIVÉE ({len(rows)} jours exploitables)")
     if not rows:
         return pd.DataFrame(columns=["house_id", "date"] + FEATURES_FINAL)
 

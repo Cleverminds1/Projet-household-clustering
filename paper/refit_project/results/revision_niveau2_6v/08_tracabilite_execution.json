@@ -1,0 +1,37 @@
+{
+  "N_scenario_A": 8530,
+  "N_scenario_B": 8229,
+  "n_foyers": 20,
+  "features": [
+    "mean_load",
+    "load_cv",
+    "load_factor",
+    "day_night_ratio",
+    "max_load",
+    "num_peaks"
+  ],
+  "k_range_kmeans": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "k_silhouette_maximale": 2,
+  "modele_selection_pipeline": "K-Means",
+  "k_selection_pipeline": 3,
+  "k_bootstrap": [
+    2,
+    3
+  ],
+  "seed": 42,
+  "repetitions_bootstrap": 500,
+  "permutations_externes": 9999,
+  "version_python": "3.11.9",
+  "version_numpy": "2.3.5",
+  "version_pandas": "2.2.3",
+  "version_sklearn": "1.9.0",
+  "version_scipy": "1.17.1",
+  "sha256_fichier_features_initiales": "b2c6a25669ae1cf93ba6d0b731dca7620098ab1a87c602eee06f9043d8a15f08",
+  "sha256_fichier_jours_B": "46f2612894e97a5e5be90db10cff5ca53f332195aa8b7041ca22a5499c8060ec",
+  "sha256_module_selection": "dd99dc683c8794ef23e136c36ebc54cca5fb06e48a9162cf087be933bf61c45b"
+}

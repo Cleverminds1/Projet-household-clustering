@@ -1,40 +1,81 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyc
+# On ne suit que les éléments du projet public/traité
+*
 
-# Environnements
-venv/
-.venv/
-.env/
-.envrc
+# Fichiers racine à garder
+!README.md
+!README*.md
+!LICENSE
+!CITATION.cff
+!requirements.txt
 
-# Données (adaptez selon vos besoins)
-data/
+# Dossiers à garder
+!docs/
+!docs/**
+!notebooks/
+!notebooks/**
+!results/
+!results/**
+!src/
+!src/**
+
+
+# Exclure les données à la racine
+/data/
+/data/**
+
+
+# Autoriser le projet REFIT et ses dossiers parents
+!/paper/
+!/paper/refit_project/
+
+# Documentation REFIT
+!/paper/refit_project/README.md
+
+# Six notebooks Jupyter
+!/paper/refit_project/notebooks/
+!/paper/refit_project/notebooks/**
+
+# Code source Python
+!/paper/refit_project/src/
+!/paper/refit_project/src/**
+
+# Images et graphiques
+!/paper/refit_project/images/
+!/paper/refit_project/images/**
+
+# Tableaux de résultats produits par les notebooks
+!/paper/refit_project/results/
+!/paper/refit_project/results/**
+
+# Autoriser les CSV de résultats, mais pas les données brutes
+!/paper/refit_project/results/**/*.csv
+
+
+# Exclure les environnements
+/environment/
+/environment/**
+
+# Exclure les autres environnements
+/environment/
+/environment/**
+
+# Fichiers lourds / temporaires / dérivés
 *.csv
 *.xlsx
-
-# Fichiers lourds
+*.html
 *.pdf
 *.zip
 *.tar.gz
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
+*.log
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+.env/
+.envrc
 .vscode/
 .idea/
-
-# Logs
-*.log
-
-# Dossier références
-references/
-reports/
-references/papers/
-references/notes/
-
-data/raw/
-data/processed/
+.DS_Store
+Thumbs.db
+Projet Explicable-electricity-clustering/data/raw/

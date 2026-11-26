@@ -76,14 +76,3 @@ exécuter dans l'ordre 01 → 06.
 5. **n=20 au Niveau 2 reste un échantillon modeste.** Le clustering inter-foyer produit un
    résultat exploratoire, à renforcer par le bootstrap de stabilité (Notebook 04, Étape 5) et à
    présenter avec prudence statistique dans la Discussion de l'article.
-
-## Statut de validation de ce pipeline
-
-Chaque notebook a été généré à partir d'une relecture ligne à ligne des notebooks originaux du
-TFC (`02_EDA_Household_Power_Consumption.html`, `feature__engineering.html`,
-`04_UCI_clustering.pdf`, `06_Data_Degradation_Simulation.html`) pour garantir la fidélité
-méthodologique. Les modules partagés (`src/features.py`, `src/clustering_pipeline.py`) et le
-notebook 01 (chargement REFIT + parsing des métadonnées) ont été testés fonctionnellement sur
-des données synthétiques et sur le fichier `MetaData_Tables.xlsx` réel. Les notebooks 02 à 06
-n'ont PAS été exécutés contre les données REFIT réelles (non disponibles dans cet environnement)
-— à exécuter et déboguer normalement dans votre environnement de travail habituel.
